@@ -1,0 +1,13 @@
+# Ignore build and environments
+build/
+.venv/
+.claude/
+__pycache__/
+*.o
+
+# Ignore generated binaries
+emirp_search
+validate
+
+# Ignore massive third-party binaries to keep repo clean
+tools/distribution/pfgw64.exe

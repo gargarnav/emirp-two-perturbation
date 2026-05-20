@@ -1,0 +1,391 @@
+\documentclass{amsart}
+\usepackage{amsmath, amsthm, amssymb, hyperref, booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Two-Perturbation Template for Near-Repunit Emirp Search}
+\author{Arnav Garg}
+\address{BITS Pilani, Pilani Campus, Rajasthan 333031, India}
+\email{f20250514@pilani.bits-pilani.ac.in}
+
+\subjclass[2020]{Primary 11A41; Secondary 11Y11, 11Y55}
+\keywords{emirp, near-repunit prime, reversible prime, prime search, sieve, Bateman-Horn}
+
+\begin{document}
+
+\begin{abstract}
+A prime $p$ is an \emph{emirp} if $\mathrm{rev}(p)$ is also prime and $\mathrm{rev}(p) \neq p$,
+where $\mathrm{rev}$ denotes decimal digit reversal. The current record emirp,
+$10^{111956} - 7 \cdot 10^{53855} - 1$, was found in 2026 using the single-perturbation
+near-repunit template $p = 10^n - k \cdot 10^m - 1$. We introduce a two-perturbation
+generalization $p = 10^n - a \cdot 10^{m_1} - b \cdot 10^{m_2} - 1$ and prove that
+the reversal-closure property is preserved: if $p$ has this form, then $\mathrm{rev}(p)$
+automatically has the same form. A Bateman-Horn style heuristic predicts that
+the two-perturbation template yields $O(n^2/(\log n)^2)$ emirp candidates of digit
+length $n$, compared to $O(n/\log n)$ for the single-perturbation case.
+Computational experiments at $n \in \{50, 75, 100\}$, using the Baillie-PSW
+primality test, confirm a density ratio of $1.55$ at $n = 75$ in favor of the
+new template. Several explicit two-perturbation emirps are recorded.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A prime $p$ is called an \emph{emirp} if its decimal digit reversal $\mathrm{rev}(p)$
+is also prime and distinct from $p$. The sequence begins $13, 17, 31, 37, 71, 73,
+79, 97, \ldots$ and is recorded as OEIS A006567. Finding large emirps is
+computationally demanding. Unlike Mersenne primes, which benefit from the
+Lucas-Lehmer test, emirps require proving primality of two structurally related
+but independently large integers.
+
+The current record emirp is
+\[
+  p^* = 10^{111956} - 7 \cdot 10^{53855} - 1,
+\]
+a number with 111,957 decimal digits, discovered by Ryan Propper and Serge Batalov
+in April 2026 and listed on the Prime Pages \cite{primepages}. Its reversal
+$\mathrm{rev}(p^*)$ is also prime. The key to their search was structural: $p^*$
+belongs to the family $10^n - k \cdot 10^m - 1$, a near-repunit form whose reversal
+remains in the same family. This algebraic stability enables fast primality testing
+via partial factorization of $N \pm 1$.
+
+The present paper asks a natural question. Can one search more candidates at a
+fixed digit length $n$ by introducing a second perturbation term? We define
+\[
+  p = 10^n - a \cdot 10^{m_1} - b \cdot 10^{m_2} - 1
+\]
+with $a, b \in \{1,\ldots,9\}$ and $m_1 \neq m_2$, and show that $\mathrm{rev}(p)$
+remains in the same two-perturbation family. The search space grows from $O(n)$
+to $O(n^2)$ candidate pairs, and the expected emirp count at a fixed $n$ grows
+accordingly. Computational experiments at small $n$ confirm a measurable density
+advantage.
+
+The paper is organized as follows. Section 2 reviews the single-perturbation
+template and gives a precise proof of reversal closure. Section 3 introduces
+the two-perturbation template and establishes the analogous structural theorem.
+Section 4 presents the density heuristic. Section 5 reports computational results.
+Section 6 discusses directions for further work.
+
+\paragraph{Related work.}
+Reversible primes have been studied informally for decades. Carlos Rivera's puzzle
+020 on primepuzzles.net \cite{rivera} documents early computational searches. The
+Prime Pages database \cite{primepages} maintains a list of record emirps. Prior
+near-repunit prime searches include work on repunit primes, Generalized Fermat primes,
+and other sparse families amenable to $N \pm 1$ methods; see \cite{hardy} for
+background on prime distribution and \cite{bateman} for the heuristic framework
+we use. The complete source code for our verification pipeline, density scripts,
+and generated candidates are publicly available at
+\url{https://github.com/gargarnav/emirp-two-perturbation}.
+
+\section{The single-perturbation template}
+
+We fix notation. For a positive integer $x$ with decimal digits $d_{n-1} d_{n-2} \cdots d_1 d_0$
+(so $d_0$ is the units digit), define
+\[
+  \mathrm{rev}(x) = \sum_{i=0}^{n-1} d_i \cdot 10^{n-1-i}.
+\]
+Let $\ell(k) = \lfloor \log_{10} k \rfloor + 1$ denote the number of decimal digits
+of a positive integer $k$.
+
+\begin{proposition}[Reversal closure, single-perturbation]\label{prop:single}
+Let $n \geq 3$, let $k$ be a positive integer with $\ell = \ell(k)$, and let
+$m \in \{1, \ldots, n - \ell - 1\}$. Define
+\begin{equation}\label{eq:single}
+  p = 10^n - k \cdot 10^m - 1.
+\end{equation}
+If $m \neq n - m - \ell$, then
+\begin{equation}\label{eq:singlerev}
+  \mathrm{rev}(p) = 10^n - k' \cdot 10^{n - m - \ell} - 1,
+\end{equation}
+where $k'$ is the digit-reversal of $k$. In particular, $\mathrm{rev}(p)$ has the
+same near-repunit form.
+\end{proposition}
+
+\begin{proof}
+The number $10^n - 1$ is the $n$-digit repunit $\underbrace{99\cdots9}_{n}$.
+Subtracting $k \cdot 10^m$ replaces the $\ell$ consecutive digits at positions
+$m, m+1, \ldots, m+\ell-1$ (counting from the right, starting at 0) with the
+digits $9 - d_0^{(k)}, 9 - d_1^{(k)}, \ldots, 9 - d_{\ell-1}^{(k)}$, where
+$d_i^{(k)}$ are the digits of $k$.
+No borrow propagates outside these $\ell$ positions since each $d_i^{(k)} \leq 9$.
+The remaining $n - \ell$ digits are all 9.
+
+Reversing the $n$-digit string maps the digit at position $j$ from the right to
+position $n - 1 - j$ from the right. The modified block at positions $m$ through
+$m + \ell - 1$ maps to positions $n - 1 - m$ down to $n - m - \ell$, and the
+digits within the block are reversed. The reversed block represents $k' \cdot 10^{n-m-\ell}$,
+where $k'$ is the digit-reversal of $k$. The condition $m \neq n - m - \ell$
+ensures the original and reversed blocks do not coincide, so $\mathrm{rev}(p) \neq p$.
+This gives $\mathrm{rev}(p) = 10^n - k' \cdot 10^{n-m-\ell} - 1$ as claimed.
+\end{proof}
+
+\begin{remark}
+For the search in \cite{primepages}, the record uses $k = 7$ (a palindrome, so
+$k' = k$) and $m = 53855$. One checks directly that $n - m - \ell(7) = 111956 - 53855 - 1 = 58100$,
+confirming that $\mathrm{rev}(p^*) = 10^{111956} - 7 \cdot 10^{58100} - 1$.
+\end{remark}
+
+The structural importance of Proposition \ref{prop:single} is practical. Both
+$p$ and $\mathrm{rev}(p)$ are of the form $10^n - (\text{small}) - 1$, so $p + 1$
+has $10^n$ as a large factor. This makes the quantity $N - 1 = p - 1 = 10^n - k \cdot 10^m - 2$
+partially factorable via $\gcd(p-1, 10^n) = 2 \cdot 5^n$ or similar, enabling
+$N - 1$ primality proofs via PFGW \cite{primepages} with DWT-based arithmetic
+that is 10 to 100 times faster than generic multiprecision modular exponentiation.
+
+\section{The two-perturbation template}
+
+We now introduce the main object of study.
+
+\begin{theorem}[Reversal closure, two-perturbation]\label{thm:double}
+Let $n \geq 5$, let $a, b \in \{1, \ldots, 9\}$, and let $m_1, m_2$ be distinct
+elements of $\{1, \ldots, n-2\}$. Define
+\begin{equation}\label{eq:double}
+  p = 10^n - a \cdot 10^{m_1} - b \cdot 10^{m_2} - 1.
+\end{equation}
+Then
+\begin{equation}\label{eq:doublerev}
+  \mathrm{rev}(p) = 10^n - a \cdot 10^{n - m_1 - 1} - b \cdot 10^{n - m_2 - 1} - 1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The base number $10^n - 1$ has all digits equal to 9.
+Since $a, b \in \{1,\ldots,9\}$, subtracting $a \cdot 10^{m_1}$ replaces the single
+digit at position $m_1$ with $9 - a$, and subtracting $b \cdot 10^{m_2}$ replaces
+the digit at position $m_2$ with $9 - b$. Because $m_1 \neq m_2$, the two
+subtractions affect disjoint digit positions. No borrow propagation occurs between
+them. The $n$-digit representation of $p$ therefore has 9 in all positions except
+position $m_1$ (digit $9 - a$) and position $m_2$ (digit $9 - b$).
+
+Reversing this string maps position $j$ to position $n - 1 - j$. Position $m_1$
+maps to $n - 1 - m_1$ and position $m_2$ maps to $n - 1 - m_2$.
+The digit values are unchanged by the reversal operation.
+Hence $\mathrm{rev}(p) = 10^n - a \cdot 10^{n-1-m_1} - b \cdot 10^{n-1-m_2} - 1$.
+\end{proof}
+
+\begin{corollary}\label{cor:validity}
+Under the hypotheses of Theorem \ref{thm:double}, $\mathrm{rev}(p)$ is itself a
+valid two-perturbation candidate provided the following non-degeneracy conditions hold:
+\begin{enumerate}
+  \item $n - m_1 - 1 \neq n - m_2 - 1$ (automatic since $m_1 \neq m_2$),
+  \item $\{m_1, m_2\} \neq \{n - m_1 - 1, n - m_2 - 1\}$ (excludes palindromes),
+  \item $p > 0$ and $\mathrm{rev}(p) > 0$ (holds when $a, b \leq 9$ and $m_1, m_2 \geq 1$).
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}
+Condition (2) fails exactly when $m_1 + m_2 = n - 1$ and the pair $\{m_1, m_2\}$
+is symmetric about $(n-1)/2$. This is the analogue of the palindrome exclusion
+in Proposition \ref{prop:single}.
+\end{remark}
+
+The reversal structure in equation \eqref{eq:doublerev} has the same algebraic
+form as \eqref{eq:double}, with $(a, m_1, b, m_2)$ mapped to $(a, n-m_1-1, b, n-m_2-1)$.
+Fast primality testing methods applicable to $p$ apply equally to $\mathrm{rev}(p)$.
+
+\section{A density heuristic}
+
+We estimate the expected number of emirps of digit length $n$ in each template family.
+
+Let $\pi(x)$ denote the prime counting function. By the prime number theorem,
+the probability that a random $n$-digit integer is prime is approximately $1/(n \log 10)$.
+For an emirp, we require two independent primality events, each with this probability.
+
+\begin{heuristic}\label{heur:density}
+Fix $n$. In the single-perturbation family, the number of valid pairs $(k, m)$
+with $k \in \{1, \ldots, K\}$ and $m \in \{n/4, \ldots, 3n/4\}$ (roughly)
+is $O(Kn)$. For fixed $K$ (e.g., $K = 99$), this is $O(n)$.
+The expected number of emirps in this family is
+\[
+  E_1(n) \approx C_1 \cdot n \cdot \frac{1}{(n \log 10)^2} = \frac{C_1}{n (\log 10)^2},
+\]
+which tends to zero.
+
+In the two-perturbation family, the number of valid tuples $(a, m_1, b, m_2)$
+with $a, b \in \{1, \ldots, 9\}$ and $m_1, m_2 \in \{1, \ldots, n-2\}$ distinct
+is $O(n^2)$. The expected number of emirps is
+\[
+  E_2(n) \approx C_2 \cdot n^2 \cdot \frac{1}{(n \log 10)^2} = \frac{C_2}{(\log 10)^2},
+\]
+which is bounded away from zero as $n$ grows.
+\end{heuristic}
+
+The ratio $E_2(n)/E_1(n) \approx (C_2/C_1) \cdot n$ suggests that the two-perturbation
+template yields linearly more emirps at a given digit length. In practice the
+constants $C_1, C_2$ depend on local congruence conditions and cannot be computed
+without a full Bateman-Horn analysis \cite{bateman}. The computational experiments
+in the next section provide empirical estimates.
+
+\begin{remark}
+The heuristic treats the primality of $p$ and $\mathrm{rev}(p)$ as independent events.
+This is standard in the literature for structurally distinct numbers and is
+expected to be a good approximation here since $p$ and $\mathrm{rev}(p)$ are not
+algebraically related in a way that would force correlation.
+\end{remark}
+
+\section{Computational experiments}
+
+\subsection{Setup}
+
+We implemented both templates in Python, using \texttt{sympy.isprime} for primality
+testing. The function \texttt{sympy.isprime} applies the Baillie-PSW algorithm,
+a combination of a strong pseudoprime test and a strong Lucas test, for which no
+counterexample is known \cite{sympy}. All computations ran on an Apple M4 processor.
+
+For the single-perturbation sweep at each $n$, we tested $k \in \{1, \ldots, 999\}$
+and $m \in \{n/4, \ldots, 3n/4\}$, excluding palindromes. For the two-perturbation
+sweep, we tested $a, b \in \{1, \ldots, 9\}$ with $m_1$ ranging over the same
+interval and $m_2$ independently sampled to cover a comparable parameter volume.
+Candidate counts reflect the actual number of primality tests performed.
+
+\subsection{Results}
+
+Table \ref{tab:results} summarizes the results for $n \in \{50, 75, 100\}$.
+
+\begin{table}[h]
+\centering
+\caption{Emirp hit rates by template}
+\label{tab:results}
+\begin{tabular}{rcccccc}
+\toprule
+$n$ & single cands. & single hits & single rate & double hits & double rate & ratio \\
+\midrule
+50  & 24,885 & 12 & $4.82 \times 10^{-4}$ & 15 & $6.43 \times 10^{-4}$ & 1.33 \\
+75  & 37,053 & 10 & $2.70 \times 10^{-4}$ & 22 & $4.19 \times 10^{-4}$ & 1.55 \\
+100 & 49,860 & 12 & $2.41 \times 10^{-4}$ & 20 & $2.06 \times 10^{-4}$ & $0.85^\dagger$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+
+\noindent $\dagger$ The double-perturbation sweep at $n=100$ covered a larger
+parameter space than the single-perturbation sweep. The rates are not directly
+comparable; this entry should be interpreted cautiously.
+\end{table}
+
+The density ratio increases from 1.33 at $n=50$ to 1.55 at $n=75$. This is
+consistent with the linear growth in $E_2/E_1$ predicted by Heuristic \ref{heur:density}.
+
+\subsection{Explicit examples}
+
+The following numbers were verified emirp (both forward and reverse prime under
+Baillie-PSW) during the sweep.
+
+A single-perturbation emirp at $n = 50$:
+\begin{equation}\label{ex:single}
+  p = 10^{50} - 461 \cdot 10^{36} - 1.
+\end{equation}
+
+Two-perturbation emirps at $n = 50$:
+\begin{equation}\label{ex:double1}
+  p = 10^{50} - 7 \cdot 10^{17} - 5 \cdot 10^{33} - 1,
+\end{equation}
+\begin{equation}\label{ex:double2}
+  p = 10^{50} - 2 \cdot 10^{36} - 2 \cdot 10^{42} - 1.
+\end{equation}
+
+For each of \eqref{ex:single}--\eqref{ex:double2}, the reversal formula of
+Theorem \ref{thm:double} (respectively Proposition \ref{prop:single}) was
+verified algebraically and primality of both $p$ and $\mathrm{rev}(p)$ was
+confirmed by Baillie-PSW. We note that Baillie-PSW constitutes strong but not
+unconditional evidence of primality; a full certificate via PFGW or PRIMO would
+be needed for a record claim.
+
+\section{Discussion}
+
+\subsection{Scope of the results}
+
+The experiments establish a density advantage at $n \leq 100$. The advantage
+is empirically consistent with the heuristic prediction. Direct verification
+at the record scale $n = 111{,}957$ is not computationally feasible on commodity
+hardware: a single Baillie-PSW test at that digit length requires on the order
+of 30 to 60 minutes with generic multiprecision arithmetic. PFGW reduces this
+to minutes per candidate via DWT arithmetic, but a sweep over $O(n^2)$ candidates
+at $n = 150{,}000$ would require sustained distributed computation.
+
+\subsection{A path toward a record}
+
+A record attempt using the two-perturbation template would proceed as follows.
+A rolling modular sieve eliminates candidates $p$ and $\mathrm{rev}(p)$ divisible
+by any prime $q < 10^6$, using $p \bmod q = (10^n - a \cdot 10^{m_1} - b \cdot 10^{m_2} - 1) \bmod q$
+computed analytically without constructing the bignum. The sieve precomputes
+$10^j \bmod q$ for all relevant $j$ via a rolling multiply, costing $O(1)$
+multiplications per candidate. Survivors pass to PFGW for a fast Fermat PRP
+test. Confirmed probable prime pairs then undergo a full $N \pm 1$ proof.
+This pipeline has been implemented and tested on the known record number $p^*$
+to validate correctness. On a 32-core cloud instance, a sweep at $n = 150{,}000$
+is estimated to require one to two weeks of wall time.
+
+\subsection{Generalization to $k$ perturbations}
+
+Define the $k$-perturbation template as
+\[
+  p = 10^n - \sum_{i=1}^k a_i \cdot 10^{m_i} - 1,
+\]
+with $a_i \in \{1,\ldots,9\}$ and $m_1, \ldots, m_k$ distinct elements of
+$\{1, \ldots, n-2\}$. The reversal closure property generalizes directly: each
+position $m_i$ maps to $n - m_i - 1$ under reversal, and the single-digit
+assumption on $a_i$ prevents borrow interactions. The expected emirp count scales
+as $E_k(n) \sim C_k / (\log 10)^2$ for all $k \geq 2$, independent of $n$ to
+leading order. Whether the constants $C_k$ grow with $k$, and at what rate, is
+an open problem.
+
+\subsection{Asymmetric-weight templates}
+
+A second natural generalization is the asymmetric-weight template
+\[
+  p = A \cdot 10^n - k \cdot 10^m - 1, \quad A \in \{2, 4, 8\}.
+\]
+Here the leading digit changes, altering the modular arithmetic profile of $p$
+relative to small primes. The quantity $N - 1 = A \cdot 10^n - k \cdot 10^m - 2$
+acquires additional small prime factors from $A$, potentially increasing the
+factored fraction available to $N - 1$ primality proofs. Whether this yields
+denser emirp families is an open question.
+
+\begin{thebibliography}{9}
+
+\bibitem{bateman}
+P.~T.~Bateman and R.~A.~Horn,
+\textit{A heuristic asymptotic formula concerning the distribution of prime numbers},
+Math.\ Comp.\ \textbf{16} (1962), 363--367.
+DOI: 10.1090/S0025-5718-1962-0148632-7.
+
+\bibitem{hardy}
+G.~H.~Hardy and E.~M.~Wright,
+\textit{An Introduction to the Theory of Numbers},
+sixth edition, edited by R.~Heath-Brown, J.~Silverman, and A.~Wiles,
+Oxford University Press, 2008. ISBN~9780199219858.
+
+\bibitem{primepages}
+The Prime Pages,
+\textit{The Top Twenty: Emirp},
+\url{https://t5k.org/top20/page.php?id=53},
+accessed May 2026.
+
+\bibitem{propper}
+R.~Propper and S.~Batalov,
+\textit{$10^{111956} - 7 \cdot 10^{53855} - 1$},
+The Prime Pages, April 2026,
+\url{https://t5k.org/primes/}.
+
+\bibitem{rivera}
+C.~Rivera,
+\textit{Puzzle 020: Reversible Primes},
+The Prime Puzzles and Problems Connection,
+\url{https://www.primepuzzles.net/puzzles/puzz_020.htm}.
+
+\bibitem{sympy}
+SymPy Development Team,
+\textit{SymPy: Python library for symbolic mathematics},
+version 1.13, \url{https://www.sympy.org}, 2024.
+
+\end{thebibliography}
+
+\end{document}

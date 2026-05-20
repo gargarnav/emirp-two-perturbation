@@ -1,0 +1,336 @@
+
+Dump the changes that occurred between two memory checkpoints
+0 bytes in 0 Free Blocks.
+90642 bytes in 145 Normal Blocks.
+8280 bytes in 3 CRT Blocks.
+0 bytes in 0 Ignore Blocks.
+0 bytes in 0 Client Blocks.
+Largest number used: 10221648 bytes.
+Total allocations: 13477252 bytes.
+Detected memory leaks!
+Dumping objects ->
+{1901} normal block at 0x000000000063D0E0, 3976 bytes long.
+ Data: <                > CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD 
+{1879} normal block at 0x000000000063B650, 72 bytes long.
+ Data: <                > 01 00 00 00 01 CD 01 00 04 00 CD CD CD CD CD CD 
+{1878} normal block at 0x000000000063BDE0, 4800 bytes long.
+ Data: <                > 08 00 00 00 1A 00 00 00 90 00 00 00 00 00 00 00 
+{1865} normal block at 0x0000000000634D70, 8 bytes long.
+ Data: <C       > 43 00 CD CD CD CD CD CD 
+{1862} normal block at 0x0000000000634EB0, 8 bytes long.
+ Data: <CCC     > 43 43 43 00 CD CD CD CD 
+{1860} normal block at 0x000000000063A450, 72 bytes long.
+ Data: <                > 01 00 00 00 01 CD 04 00 04 00 CD CD CD CD CD CD 
+{1838} normal block at 0x00000000005FCE70, 64 bytes long.
+ Data: <                > 01 00 00 00 01 CD 01 00 03 00 CD CD CD CD CD CD 
+{1806} normal block at 0x00000000005FC8F0, 56 bytes long.
+ Data: <                > 01 00 00 00 01 CD 01 00 02 00 CD CD CD CD CD CD 
+{1803} normal block at 0x0000000000634DC0, 8 bytes long.
+ Data: <CC      > 43 43 00 CD CD CD CD CD 
+{1801} normal block at 0x0000000000634A50, 8 bytes long.
+ Data: <CCCC    > 43 43 43 43 00 CD CD CD 
+{1800} normal block at 0x000000000062D620, 72 bytes long.
+ Data: <                > 01 00 00 00 01 CD 04 00 04 00 CD CD CD CD CD CD 
+{1782} normal block at 0x0000000000631060, 152 bytes long.
+ Data: <                > 01 00 00 00 01 CD 05 00 0D 00 CD CD CD CD CD CD 
+{1699} normal block at 0x0000000000630160, 32 bytes long.
+ Data: <num_hyperthreads> 6E 75 6D 5F 68 79 70 65 72 74 68 72 65 61 64 73 
+{1698} normal block at 0x0000000000630C40, 24 bytes long.
+ Data: <num_workers INT > 6E 75 6D 5F 77 6F 72 6B 65 72 73 00 49 4E 54 00 
+{1697} normal block at 0x00000000006301C0, 24 bytes long.
+ Data: <num_cores INT BI> 6E 75 6D 5F 63 6F 72 65 73 00 49 4E 54 00 42 49 
+{1696} normal block at 0x0000000000635130, 16 bytes long.
+ Data: <impl INT BINARY > 69 6D 70 6C 00 49 4E 54 00 42 49 4E 41 52 59 00 
+{1695} normal block at 0x00000000006306A0, 24 bytes long.
+ Data: <fftlen INT BINAR> 66 66 74 6C 65 6E 00 49 4E 54 00 42 49 4E 41 52 
+{1692} normal block at 0x0000000000634AF0, 16 bytes long.
+ Data: <avg_throughput  > 61 76 67 5F 74 68 72 6F 75 67 68 70 75 74 00 CD 
+{1681} normal block at 0x00000000006017C0, 144 bytes long.
+ Data: <  c         D   > A0 06 63 00 00 00 00 00 00 00 00 00 44 00 7F 00 
+{1593} normal block at 0x0000000000630A60, 24 bytes long.
+ Data: <throughput REAL > 74 68 72 6F 75 67 68 70 75 74 00 52 45 41 4C 00 
+{1592} normal block at 0x00000000006309A0, 24 bytes long.
+ Data: <bench_length INT> 62 65 6E 63 68 5F 6C 65 6E 67 74 68 00 49 4E 54 
+{1591} normal block at 0x0000000000630460, 24 bytes long.
+ Data: <bench_date DATE > 62 65 6E 63 68 5F 64 61 74 65 00 44 41 54 45 00 
+{1590} normal block at 0x00000000006350E0, 16 bytes long.
+ Data: <impl INT BINARY > 69 6D 70 6C 00 49 4E 54 00 42 49 4E 41 52 59 00 
+{1589} normal block at 0x0000000000630940, 32 bytes long.
+ Data: <num_hyperthreads> 6E 75 6D 5F 68 79 70 65 72 74 68 72 65 61 64 73 
+{1588} normal block at 0x00000000006304C0, 24 bytes long.
+ Data: <num_workers INT > 6E 75 6D 5F 77 6F 72 6B 65 72 73 00 49 4E 54 00 
+{1587} normal block at 0x0000000000630580, 24 bytes long.
+ Data: <num_cores INT BI> 6E 75 6D 5F 63 6F 72 65 73 00 49 4E 54 00 42 49 
+{1586} normal block at 0x00000000006307C0, 24 bytes long.
+ Data: <fftlen INT BINAR> 66 66 74 6C 65 6E 00 49 4E 54 00 42 49 4E 41 52 
+{1568} normal block at 0x0000000000604F30, 192 bytes long.
+ Data: <  c         D   > C0 07 63 00 00 00 00 00 00 00 00 00 44 00 7F 00 
+{1489} normal block at 0x00000000005FE310, 40 bytes long.
+ Data: <                > FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 
+{1102} normal block at 0x0000000000630F40, 32 bytes long.
+ Data: <                > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+{1101} normal block at 0x0000000000608050, 184 bytes long.
+ Data: <  `       `     > F8 80 60 00 00 00 00 00 EA 80 60 00 00 00 00 00 
+{1092} normal block at 0x00000000006314A0, 4368 bytes long.
+ Data: <                > 0A 00 00 00 00 10 00 00 00 00 00 00 00 00 00 00 
+{1049} normal block at 0x00000000006308E0, 32 bytes long.
+ Data: <`fa             > 60 66 61 00 00 00 00 00 00 00 00 00 00 00 00 00 
+{1048} normal block at 0x00000000005FE000, 40 bytes long.
+ Data: <;      @  _     > 3B 00 00 CD 00 00 81 40 10 E0 5F 00 00 00 00 00 
+{1047} normal block at 0x0000000000630EE0, 32 bytes long.
+ Data: <;      @  c     > 3B 00 00 CD 00 00 81 40 F0 0E 63 00 00 00 00 00 
+{1046} normal block at 0x0000000000630640, 32 bytes long.
+ Data: <;      @P c     > 3B 00 00 CD 00 00 81 40 50 06 63 00 00 00 00 00 
+{1045} normal block at 0x0000000000630E20, 24 bytes long.
+ Data: <;      @0 c     > 3B 00 00 CD 00 00 81 40 30 0E 63 00 00 00 00 00 
+{1044} normal block at 0x00000000006302E0, 24 bytes long.
+ Data: <;      @  c     > 3B 00 00 CD 00 00 81 40 F0 02 63 00 00 00 00 00 
+{1043} normal block at 0x00000000006081C0, 264 bytes long.
+ Data: <          c     > 05 00 00 00 08 00 00 00 E0 02 63 00 00 00 00 00 
+{1042} normal block at 0x00000000005FFCC0, 8 bytes long.
+ Data: <best3   > 62 65 73 74 33 00 CD CD 
+{1041} normal block at 0x00000000005FB7E0, 112 bytes long.
+ Data: <        pZa     > 01 00 00 00 01 00 00 00 70 5A 61 00 00 00 00 00 
+{1040} normal block at 0x00000000005D8FC0, 16 bytes long.
+ Data: <avg_throughput  > 61 76 67 5F 74 68 72 6F 75 67 68 70 75 74 00 CD 
+{1039} normal block at 0x00000000006305E0, 32 bytes long.
+ Data: <;      @  c     > 3B 00 00 CD 00 00 81 40 F0 05 63 00 00 00 00 00 
+{1038} normal block at 0x00000000005E5EC0, 168 bytes long.
+ Data: <          c     > 01 00 00 00 04 00 00 00 E0 05 63 00 00 00 00 00 
+{1037} normal block at 0x00000000005FB730, 112 bytes long.
+ Data: <l    @ @        > 6C 00 00 00 00 40 00 40 00 00 00 00 00 00 00 00 
+{1036} normal block at 0x00000000005E6370, 168 bytes long.
+ Data: <        0 _     > 01 00 00 00 04 00 00 00 30 B7 5F 00 00 00 00 00 
+{1035} normal block at 0x0000000000601890, 144 bytes long.
+ Data: <m    @ @        > 6D 00 00 00 08 40 00 40 00 00 00 00 00 00 00 00 
+{1034} normal block at 0x000000000060DC70, 24 bytes long.
+ Data: <num_hyperthreads> 6E 75 6D 5F 68 79 70 65 72 74 68 72 65 61 64 73 
+{1033} normal block at 0x00000000005FDC10, 40 bytes long.
+ Data: <;      @  _     > 3B 00 00 CD 00 00 81 40 20 DC 5F 00 00 00 00 00 
+{1032} normal block at 0x00000000005D8F20, 16 bytes long.
+ Data: <num_workers     > 6E 75 6D 5F 77 6F 72 6B 65 72 73 00 CD CD CD CD 
+{1031} normal block at 0x0000000000616780, 32 bytes long.
+ Data: <;      @ ga     > 3B 00 00 CD 00 00 81 40 90 67 61 00 00 00 00 00 
+{1030} normal block at 0x00000000005D8930, 16 bytes long.
+ Data: <num_cores       > 6E 75 6D 5F 63 6F 72 65 73 00 CD CD CD CD CD CD 
+{1029} normal block at 0x0000000000616B40, 32 bytes long.
+ Data: <;      @Pka     > 3B 00 00 CD 00 00 81 40 50 6B 61 00 00 00 00 00 
+{1028} normal block at 0x00000000005D97E0, 8 bytes long.
+ Data: <impl    > 69 6D 70 6C 00 CD CD CD 
+{1027} normal block at 0x0000000000616720, 24 bytes long.
+ Data: <;      @0ga     > 3B 00 00 CD 00 00 81 40 30 67 61 00 00 00 00 00 
+{1026} normal block at 0x00000000005D8B60, 8 bytes long.
+ Data: <fftlen  > 66 66 74 6C 65 6E 00 CD 
+{1025} normal block at 0x00000000006166C0, 24 bytes long.
+ Data: <;      @ fa     > 3B 00 00 CD 00 00 81 40 D0 66 61 00 00 00 00 00 
+{1024} normal block at 0x00000000005FB5E0, 264 bytes long.
+ Data: <         fa     > 06 00 00 00 08 00 00 00 C0 66 61 00 00 00 00 00 
+{1023} normal block at 0x0000000000615470, 128 bytes long.
+ Data: <                > 8A CD 00 00 00 00 20 00 00 00 00 00 00 00 00 00 
+{1022} normal block at 0x0000000000606F00, 104 bytes long.
+ Data: <  ]       `     > 80 89 5D 00 00 00 00 00 C0 17 60 00 00 00 00 00 
+{1021} normal block at 0x00000000005D8980, 16 bytes long.
+ Data: <avgbest3        > 61 76 67 62 65 73 74 33 00 CD CD CD CD CD CD CD 
+{887} normal block at 0x0000000000616660, 32 bytes long.
+ Data: < ea       c     > A0 65 61 00 00 00 00 00 E0 08 63 00 00 00 00 00 
+{886} normal block at 0x00000000005FD6F0, 64 bytes long.
+ Data: <     @ @        > 94 00 00 00 00 40 00 40 00 00 00 00 00 00 00 00 
+{885} normal block at 0x0000000000616BA0, 32 bytes long.
+ Data: <;      @ ka     > 3B 00 00 CD 00 00 81 40 B0 6B 61 00 00 00 00 00 
+{884} normal block at 0x00000000005E5BF0, 168 bytes long.
+ Data: <         ka     > 01 00 00 00 04 00 00 00 A0 6B 61 00 00 00 00 00 
+{883} normal block at 0x000000000062FA60, 1456 bytes long.
+ Data: <,    @ @        > 2C 00 00 00 00 40 00 40 00 00 00 00 00 00 00 00 
+{882} normal block at 0x00000000006008F0, 8 bytes long.
+ Data: <y       > 79 00 CD CD CD CD CD CD 
+{881} normal block at 0x00000000006008A0, 16 bytes long.
+ Data: <bench_data      > 62 65 6E 63 68 5F 64 61 74 61 00 CD CD CD CD CD 
+{880} normal block at 0x00000000005F07C0, 112 bytes long.
+ Data: <        pZa     > 01 00 00 00 01 00 00 00 70 5A 61 00 00 00 00 00 
+{879} normal block at 0x0000000000600210, 8 bytes long.
+ Data: <rowid   > 72 6F 77 69 64 00 CD CD 
+{878} normal block at 0x0000000000616600, 24 bytes long.
+ Data: <;      @ fa     > 3B 00 00 CD 00 00 81 40 10 66 61 00 00 00 00 00 
+{877} normal block at 0x00000000005E5B00, 168 bytes long.
+ Data: <         fa     > 01 00 00 00 04 00 00 00 00 66 61 00 00 00 00 00 
+{876} normal block at 0x0000000000615E30, 128 bytes long.
+ Data: <                > 8A CD 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+{875} normal block at 0x000000000062CD20, 72 bytes long.
+ Data: <1    P@@        > 31 00 00 00 00 50 40 40 00 00 00 00 00 00 00 00 
+{874} normal block at 0x0000000000600800, 8 bytes long.
+ Data: <x       > 78 00 CD CD CD CD CD CD 
+{873} normal block at 0x00000000006003A0, 16 bytes long.
+ Data: <bench_data      > 62 65 6E 63 68 5F 64 61 74 61 00 CD CD CD CD CD 
+{872} normal block at 0x00000000005F0710, 112 bytes long.
+ Data: <        pZa     > 01 00 00 00 01 00 00 00 70 5A 61 00 00 00 00 00 
+{871} normal block at 0x0000000000616960, 24 bytes long.
+ Data: <       @pia     > B4 00 00 00 00 00 01 40 70 69 61 00 00 00 00 00 
+{870} normal block at 0x00000000005E6280, 168 bytes long.
+ Data: <        `ia     > 01 00 00 00 04 00 00 00 60 69 61 00 00 00 00 00 
+{869} normal block at 0x00000000006161F0, 128 bytes long.
+ Data: <                > 8A CD 00 00 00 00 20 00 00 00 00 00 00 00 00 00 
+{868} normal block at 0x00000000005D9B40, 104 bytes long.
+ Data: <  `     0O`     > B0 07 60 00 00 00 00 00 30 4F 60 00 00 00 00 00 
+{867} normal block at 0x00000000006007B0, 8 bytes long.
+ Data: <best3   > 62 65 73 74 33 00 CD CD 
+{689} normal block at 0x00000000006165A0, 32 bytes long.
+ Data: < ja     `fa     > E0 6A 61 00 00 00 00 00 60 66 61 00 00 00 00 00 
+{688} normal block at 0x0000000000617640, 192 bytes long.
+ Data: <  ]     0   D   > 80 93 5D 00 00 00 00 00 30 00 00 00 44 01 7F 00 
+{687} normal block at 0x00000000005D96A0, 16 bytes long.
+ Data: <throughput      > 74 68 72 6F 75 67 68 70 75 74 00 CD CD CD CD CD 
+{685} normal block at 0x00000000005D9650, 16 bytes long.
+ Data: <bench_length    > 62 65 6E 63 68 5F 6C 65 6E 67 74 68 00 CD CD CD 
+{683} normal block at 0x00000000005D93D0, 16 bytes long.
+ Data: <bench_date DATE > 62 65 6E 63 68 5F 64 61 74 65 00 44 41 54 45 00 
+{681} normal block at 0x00000000005D8DE0, 8 bytes long.
+ Data: <impl    > 69 6D 70 6C 00 CD CD CD 
+{679} normal block at 0x0000000000616480, 24 bytes long.
+ Data: <num_hyperthreads> 6E 75 6D 5F 68 79 70 65 72 74 68 72 65 61 64 73 
+{677} normal block at 0x00000000005D9600, 16 bytes long.
+ Data: <num_workers     > 6E 75 6D 5F 77 6F 72 6B 65 72 73 00 CD CD CD CD 
+{675} normal block at 0x00000000005D9420, 16 bytes long.
+ Data: <num_cores       > 6E 75 6D 5F 63 6F 72 65 73 00 CD CD CD CD CD CD 
+{673} normal block at 0x00000000005D9380, 8 bytes long.
+ Data: <fftlen  > 66 66 74 6C 65 6E 00 CD 
+{672} normal block at 0x0000000000608480, 104 bytes long.
+ Data: <  ]     @va     > F0 91 5D 00 00 00 00 00 40 76 61 00 00 00 00 00 
+{671} normal block at 0x00000000005D91F0, 16 bytes long.
+ Data: <bench_data      > 62 65 6E 63 68 5F 64 61 74 61 00 CD CD CD CD CD 
+{670} normal block at 0x000000000062AA00, 4096 bytes long.
+ Data: <    `    !   ind> 00 00 00 00 60 04 07 17 1F 21 01 81 0D 69 6E 64 
+{669} normal block at 0x00000000006298B0, 4368 bytes long.
+ Data: <                > 0D 00 00 00 00 10 00 00 00 00 00 00 00 00 00 00 
+{662} normal block at 0x00000000005D9010, 8 bytes long.
+ Data: <BBBDB   > 42 42 42 44 42 00 CD CD 
+{613} normal block at 0x0000000000617320, 32 bytes long.
+ Data: <                > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+{612} normal block at 0x0000000000615D70, 120 bytes long.
+ Data: <  ]     `   B   > 90 8D 5D 00 00 00 00 00 60 00 00 00 42 05 C2 00 
+{611} normal block at 0x00000000005D8C00, 8 bytes long.
+ Data: <sql     > 73 71 6C 00 CD CD CD CD 
+{609} normal block at 0x00000000005D9330, 16 bytes long.
+ Data: <rootpage        > 72 6F 6F 74 70 61 67 65 00 CD CD CD CD CD CD CD 
+{607} normal block at 0x00000000005D8CF0, 16 bytes long.
+ Data: <tbl_name        > 74 62 6C 5F 6E 61 6D 65 00 CD CD CD CD CD CD CD 
+{605} normal block at 0x00000000005D91A0, 8 bytes long.
+ Data: <name    > 6E 61 6D 65 00 CD CD CD 
+{603} normal block at 0x00000000005D8D90, 8 bytes long.
+ Data: <type    > 74 79 70 65 00 CD CD CD 
+{602} normal block at 0x00000000005EFD30, 104 bytes long.
+ Data: < la     p]a     > C0 6C 61 00 00 00 00 00 70 5D 61 00 00 00 00 00 
+{601} normal block at 0x0000000000616CC0, 24 bytes long.
+ Data: <sqlite_temp_mast> 73 71 6C 69 74 65 5F 74 65 6D 70 5F 6D 61 73 74 
+{559} normal block at 0x0000000000628760, 4368 bytes long.
+ Data: <SQLite format 3 > 53 51 4C 69 74 65 20 66 6F 72 6D 61 74 20 33 00 
+{558} normal block at 0x0000000000616AE0, 32 bytes long.
+ Data: <         ea     > 00 00 00 00 00 00 00 00 A0 65 61 00 00 00 00 00 
+{557} normal block at 0x0000000000616130, 120 bytes long.
+ Data: <0/a     `   B   > 30 2F 61 00 00 00 00 00 60 00 00 00 42 05 C2 00 
+{556} normal block at 0x0000000000613020, 8 bytes long.
+ Data: <sql     > 73 71 6C 00 CD CD CD CD 
+{554} normal block at 0x0000000000612FD0, 16 bytes long.
+ Data: <rootpage        > 72 6F 6F 74 70 61 67 65 00 CD CD CD CD CD CD CD 
+{552} normal block at 0x00000000006131B0, 16 bytes long.
+ Data: <tbl_name        > 74 62 6C 5F 6E 61 6D 65 00 CD CD CD CD CD CD CD 
+{550} normal block at 0x0000000000612F80, 8 bytes long.
+ Data: <name    > 6E 61 6D 65 00 CD CD CD 
+{548} normal block at 0x0000000000612F30, 8 bytes long.
+ Data: <type    > 74 79 70 65 00 CD CD CD 
+{547} normal block at 0x0000000000615370, 104 bytes long.
+ Data: < .a     0aa     > E0 2E 61 00 00 00 00 00 30 61 61 00 00 00 00 00 
+{546} normal block at 0x0000000000612EE0, 16 bytes long.
+ Data: <sqlite_master   > 73 71 6C 69 74 65 5F 6D 61 73 74 65 72 00 CD CD 
+{544} normal block at 0x000000000061CBA0, 48000 bytes long.
+ Data: <` a             > 60 DE 61 00 00 00 00 00 04 00 00 00 00 00 00 00 
+{543} normal block at 0x0000000000616F60, 32 bytes long.
+ Data: < ra             > C0 72 61 00 00 00 00 00 00 00 00 00 00 00 00 00 
+{542} normal block at 0x00000000005FD4F0, 64 bytes long.
+ Data: <   B      _     > 80 C2 13 42 01 00 00 00 20 D5 5F 00 00 00 00 00 
+{541} normal block at 0x00000000006172C0, 32 bytes long.
+ Data: <        `oa     > 00 00 00 00 00 00 00 00 60 6F 61 00 00 00 00 00 
+{540} normal block at 0x00000000005FC2F0, 64 bytes long.
+ Data: <   B      _     > C0 C1 13 42 01 00 00 00 20 C3 5F 00 00 00 00 00 
+{539} normal block at 0x0000000000616900, 32 bytes long.
+ Data: <                > 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+{538} normal block at 0x0000000000603140, 80 bytes long.
+ Data: <         .a     > 02 00 00 00 01 00 20 00 90 2E 61 00 00 00 00 00 
+{537} normal block at 0x00000000006164E0, 24 bytes long.
+ Data: <        QU @    > 01 00 00 00 CD CD CD CD 51 55 00 40 01 00 00 00 
+{536} normal block at 0x0000000000612E90, 8 bytes long.
+ Data: <MATCH   > 4D 41 54 43 48 00 CD CD 
+{535} normal block at 0x00000000006159B0, 120 bytes long.
+ Data: <                > 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 
+{534} normal block at 0x0000000000615A70, 120 bytes long.
+ Data: <                > 04 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 
+{533} normal block at 0x0000000000619C10, 2048 bytes long.
+ Data: <        ` b     > 00 00 00 00 00 00 00 00 60 97 62 00 00 00 00 00 
+{532} normal block at 0x00000000005E6640, 168 bytes long.
+ Data: < f^     pf^     > 98 66 5E 00 00 00 00 00 70 66 5E 00 00 00 00 00 
+{531} normal block at 0x00000000005FE8C0, 4104 bytes long.
+ Data: <      c     S   > D9 D5 05 F9 20 A1 63 D7 FF FF FF FF 53 F1 1D F5 
+{530} normal block at 0x00000000005EFA10, 736 bytes long.
+ Data: <P  B            > 50 D0 13 42 01 00 00 00 01 04 01 01 00 00 00 00 
+{528} normal block at 0x0000000000613910, 152 bytes long.
+ Data: <  ^      a_     > 10 FA 5E 00 00 00 00 00 10 61 5F 00 00 00 00 00 
+{527} normal block at 0x0000000000603890, 72 bytes long.
+ Data: < a_      9a     > 10 61 5F 00 00 00 00 00 10 39 61 00 00 00 00 00 
+{525} normal block at 0x0000000000616540, 32 bytes long.
+ Data: <@ha             > 40 68 61 00 00 00 00 00 00 00 00 00 00 00 00 00 
+{524} normal block at 0x0000000000615FB0, 128 bytes long.
+ Data: <(`a             > 28 60 61 00 00 00 00 00 01 00 00 00 00 00 00 00 
+{523} normal block at 0x0000000000616840, 32 bytes long.
+ Data: < ha     @ea     > A0 68 61 00 00 00 00 00 40 65 61 00 00 00 00 00 
+{522} normal block at 0x0000000000616070, 128 bytes long.
+ Data: < `a             > E8 60 61 00 00 00 00 00 01 00 00 00 00 00 00 00 
+{521} normal block at 0x00000000006168A0, 32 bytes long.
+ Data: <        @ha     > 00 00 00 00 00 00 00 00 40 68 61 00 00 00 00 00 
+{520} normal block at 0x00000000006158F0, 128 bytes long.
+ Data: <hYa             > 68 59 61 00 00 00 00 00 01 00 00 00 00 00 00 00 
+{519} normal block at 0x00000000005FE540, 48 bytes long.
+ Data: <                > FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 
+{518} normal block at 0x00000000005F6110, 784 bytes long.
+ Data: <P  B     Eb     > 50 D0 13 42 01 00 00 00 80 45 62 00 00 00 00 00 
+{514} normal block at 0x0000000000612D50, 10 bytes long.
+ Data: <gwnum.txt > 67 77 6E 75 6D 2E 74 78 74 00 
+{513} normal block at 0x0000000000616F00, 32 bytes long.
+ Data: <P-a             > 50 2D 61 00 00 00 00 00 01 00 00 00 00 00 00 00 
+{512} normal block at 0x00000000005FE770, 40 bytes long.
+ Data: <                > FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 
+{511} normal block at 0x00000000005FDAC0, 40 bytes long.
+ Data: <                > FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 
+{147} normal block at 0x00000000005BF1D0, 32 bytes long.
+ Data: <(5, 7, 11, 13, 1> 28 35 2C 20 37 2C 20 31 31 2C 20 31 33 2C 20 31 
+{146} normal block at 0x00000000005D9560, 16 bytes long.
+ Data: < * B            > 08 2A 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+{145} normal block at 0x00000000005D9100, 16 bytes long.
+ Data: < ) B            > C8 29 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+{144} normal block at 0x00000000005D8D40, 16 bytes long.
+ Data: < ) B            > 88 29 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+{143} normal block at 0x00000000005D8BB0, 16 bytes long.
+ Data: <H) B            > 48 29 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+{142} normal block at 0x00000000005D8E30, 16 bytes long.
+ Data: < ) B            > 08 29 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+{141} normal block at 0x00000000005D9290, 16 bytes long.
+ Data: < ( B            > C8 28 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+{140} normal block at 0x00000000005D9470, 16 bytes long.
+ Data: < ( B            > 88 28 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+{139} normal block at 0x00000000005D92E0, 16 bytes long.
+ Data: <H( B            > 48 28 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+{136} normal block at 0x00000000005D9510, 16 bytes long.
+ Data: < ' B            > E8 27 17 42 01 00 00 00 00 00 00 00 00 00 00 00 
+E:\stuff\openpfgw_svn\pform\pflib\pfbuffer.h(55) : {135} normal block at 0x00000000005D8050, 64 bytes long.
+ Data: <                > 00 CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD 
+E:\stuff\openpfgw_svn\pform\pflib\pfbuffer.h(55) : {134} normal block at 0x00000000005D86D0, 64 bytes long.
+ Data: <                > 00 CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD 
+E:\stuff\openpfgw_svn\pform\pflib\pfbuffer.h(55) : {133} normal block at 0x00000000005D7D50, 64 bytes long.
+ Data: <                > 00 CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD 
+E:\stuff\openpfgw_svn\pform\pflib\pfbuffer.h(55) : {132} normal block at 0x00000000005D7950, 64 bytes long.
+ Data: <                > 00 CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD 
+E:\stuff\openpfgw_svn\pform\pflib\pfbuffer.h(55) : {131} normal block at 0x00000000005D8550, 64 bytes long.
+ Data: <                > 00 CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD 
+E:\stuff\openpfgw_svn\pform\pflib\pfbuffer.h(55) : {130} normal block at 0x00000000005D7F50, 64 bytes long.
+ Data: <                > 00 CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD 
+E:\stuff\openpfgw_svn\pform\pflib\pfbuffer.h(55) : {129} normal block at 0x00000000005D7AD0, 64 bytes long.
+ Data: <                > 00 CD CD CD CD CD CD CD CD CD CD CD CD CD CD CD 
+Object dump complete.
